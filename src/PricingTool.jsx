@@ -11,6 +11,7 @@ const fmtW = (v) => '$' + Math.round(v).toLocaleString('en-US');
 
 export default function PricingTool() {
   const [programs, setPrograms] = useState(3);
+  const [inputVal, setInputVal] = useState('3');
   const [term, setTerm] = useState('13');
   const [tableSearch, setTableSearch] = useState('');
 
@@ -78,9 +79,9 @@ export default function PricingTool() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 32 }}>
           <span style={{ fontSize: '.75rem', color: 'rgba(255,255,255,.5)', textTransform: 'uppercase', letterSpacing: '.1em' }}>Total Programs</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <button className="pm" onClick={() => setPrograms(p => Math.max(3, p-1))}>−</button>
-            <input type="number" min={3} max={100} value={programs} onChange={e => { const v=parseInt(e.target.value); if(!isNaN(v)&&v>=3&&v<=100) setPrograms(v); }} className="pi" />
-            <button className="pm" onClick={() => setPrograms(p => Math.min(100, p+1))}>+</button>
+            <button className="pm" onClick={() => { const n = Math.max(3, programs-1); setPrograms(n); setInputVal(String(n)); }}>−</button>
+            <input type="number" min={3} max={100} value={inputVal} onChange={e => { setInputVal(e.target.value); const v=parseInt(e.target.value); if(!isNaN(v)&&v>=3&&v<=100) setPrograms(v); }} onBlur={() => { const v=parseInt(inputVal); if(isNaN(v)||v<3) { setPrograms(3); setInputVal('3'); } else if(v>100) { setPrograms(100); setInputVal('100'); } else { setPrograms(v); setInputVal(String(v)); } }} className="pi" />
+            <button className="pm" onClick={() => { const n = Math.min(100, programs+1); setPrograms(n); setInputVal(String(n)); }}>+</button>
           </div>
         </div>
 
