@@ -22,7 +22,6 @@ export default function PricingTool() {
   const dials = programs * dialsPerProgram;
   const letters = programs * lettersPerProgram;
   const annual = monthly * 12;
-  const contractVal = term === '45' ? monthly : monthly * parseInt(term);
 
   const rows = useMemo(() => {
     const all = [];
@@ -113,7 +112,7 @@ export default function PricingTool() {
         </div>
 
         {/* Metrics */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 24 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10, marginBottom: 24 }}>
           <div className="sc">
             <div className="lbl">Monthly Dials</div>
             <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: '1.5rem', fontWeight: 700, color: '#e8e8ed' }}>{dials.toLocaleString()}</div>
@@ -125,10 +124,6 @@ export default function PricingTool() {
           <div className="sc">
             <div className="lbl">Annual Investment</div>
             <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: '1.3rem', fontWeight: 700, color: '#e8e8ed' }}>{fmtW(annual)}</div>
-          </div>
-          <div className="sc">
-            <div className="lbl">{term==='45' ? 'Month-to-Month' : `${term}-Mo Contract`}</div>
-            <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: '1.3rem', fontWeight: 700, color: '#e8e8ed' }}>{term==='45' ? 'Flexible' : fmtW(contractVal)}</div>
           </div>
         </div>
 
